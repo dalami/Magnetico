@@ -367,14 +367,14 @@ function togglePromo() {
   }
 }
 
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const content = document.getElementById("promoContent");
-    if (content && content.style.display !== "block") {
-      content.style.display = "block";
-    }
-  }, 3000);
-});
+//window.addEventListener("load", () => {
+ // setTimeout(() => {
+   // const content = document.getElementById("promoContent");
+    //if (content && content.style.display !== "block") {
+      //content.style.display = "block";
+   // }
+  //}, 3000);
+//});
 
 document.addEventListener('DOMContentLoaded', () => {
   const btnWa = document.getElementById('btnWhatsAppPromo');

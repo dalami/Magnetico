@@ -1,11 +1,21 @@
 :root {
-    --amarillo: #ffde59;
-    --amarillo-hover: #ffe97a;
-    --negro: #111111;
-    --gris-oscuro: #1e1e1e;
-    --gris-medio: #2e2e2e;
-    --blanco: #ffffff;
-    --gris-claro: #f0f0f0;
+    /* ── Colores principales del logo ── */
+    --terracota: #c97060;
+    --terracota-hover: #d98070;
+    --crema: #f5e8e0;
+    --crema-oscura: #e8d5ca;
+    --dorado: #e8b870;
+    --dorado-suave: #f0c880;
+
+    /* ── Fondos oscuros cálidos ── */
+    --negro: #1a1210;
+    --gris-oscuro: #251810;
+    --gris-medio: #352018;
+    --gris-claro: #f5e8e0;
+
+    /* ── Texto secundario ── */
+    --topo: #9a8480;
+    --topo-claro: #c8b0a8;
 }
 
 *, *::before, *::after {
@@ -17,7 +27,7 @@
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--negro);
-    color: var(--blanco);
+    color: var(--crema);
     overflow-x: hidden;
 }
 
@@ -26,9 +36,9 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(17, 17, 17, 0.92);
+    background: rgba(26, 18, 16, 0.94);
     backdrop-filter: blur(12px);
-    border-bottom: 2px solid var(--amarillo);
+    border-bottom: 2px solid var(--terracota);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -37,16 +47,18 @@ header {
 }
 
 .logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.2rem;
-    letter-spacing: 4px;
-    color: var(--amarillo);
+    display: inline-block;
     text-decoration: none;
 }
 
 .logo img {
-    height: 45px;
-    width: auto;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
 nav {
@@ -55,7 +67,7 @@ nav {
 }
 
 nav a {
-    color: #ccc;
+    color: var(--topo-claro);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -63,7 +75,7 @@ nav a {
 }
 
 nav a:hover {
-    color: var(--amarillo);
+    color: var(--terracota);
 }
 
 /* ─── HERO ─── */
@@ -82,8 +94,8 @@ nav a:hover {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255, 222, 89, 0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 20% 20%, rgba(255, 222, 89, 0.07) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201, 112, 96, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 20%, rgba(232, 184, 112, 0.07) 0%, transparent 60%);
 }
 
 /* Floating magnets decoration */
@@ -96,18 +108,13 @@ nav a:hover {
 .magnet-dot {
     position: absolute;
     border-radius: 8px;
-    opacity: 0.12;
+    opacity: 0.10;
     animation: floatDot 6s ease-in-out infinite;
 }
 
 @keyframes floatDot {
-    0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-    }
-
-    50% {
-        transform: translateY(-18px) rotate(6deg);
-    }
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(6deg); }
 }
 
 .hero-content {
@@ -119,8 +126,8 @@ nav a:hover {
 
 .hero-badge {
     display: inline-block;
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 3px;
@@ -136,16 +143,17 @@ nav a:hover {
     font-size: clamp(3.5rem, 10vw, 8rem);
     line-height: 0.95;
     letter-spacing: 2px;
+    color: var(--crema);
     animation: fadeUp 0.6s 0.1s ease both;
 }
 
 .hero h1 span {
-    color: var(--amarillo);
+    color: var(--terracota);
 }
 
 .hero-sub {
     font-size: 1.15rem;
-    color: #aaa;
+    color: var(--topo);
     margin: 1.5rem auto;
     max-width: 500px;
     line-height: 1.7;
@@ -165,8 +173,8 @@ nav a:hover {
     align-items: center;
     gap: 8px;
     padding: 14px 32px;
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
     font-weight: 700;
     font-size: 1rem;
     text-decoration: none;
@@ -177,7 +185,7 @@ nav a:hover {
 }
 
 .btn-primary:hover {
-    background: var(--amarillo-hover);
+    background: var(--terracota-hover);
     transform: translateY(-2px);
 }
 
@@ -187,19 +195,19 @@ nav a:hover {
     gap: 8px;
     padding: 14px 32px;
     background: transparent;
-    color: var(--blanco);
+    color: var(--crema);
     font-weight: 600;
     font-size: 1rem;
     text-decoration: none;
     border-radius: 8px;
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(201, 112, 96, 0.35);
     cursor: pointer;
     transition: border-color 0.2s, transform 0.15s;
 }
 
 .btn-outline:hover {
-    border-color: var(--amarillo);
-    color: var(--amarillo);
+    border-color: var(--terracota);
+    color: var(--terracota);
     transform: translateY(-2px);
 }
 
@@ -211,41 +219,32 @@ nav a:hover {
     animation: fadeUp 0.6s 0.4s ease both;
 }
 
-.stat {
-    text-align: center;
-}
+.stat { text-align: center; }
 
 .stat-num {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 2.2rem;
-    color: var(--amarillo);
+    color: var(--dorado);
     line-height: 1;
 }
 
 .stat-label {
     font-size: 0.78rem;
-    color: #888;
+    color: var(--topo);
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-top: 4px;
 }
 
 @keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ─── TICKER ─── */
 .ticker-wrap {
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
     overflow: hidden;
     white-space: nowrap;
     padding: 10px 0;
@@ -264,13 +263,8 @@ nav a:hover {
 }
 
 @keyframes ticker {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
 }
 
 /* ─── SECTION COMMON ─── */
@@ -284,15 +278,16 @@ section {
     letter-spacing: 2px;
     text-align: center;
     margin-bottom: 0.5rem;
+    color: var(--crema);
 }
 
 .section-title span {
-    color: var(--amarillo);
+    color: var(--terracota);
 }
 
 .section-sub {
     text-align: center;
-    color: #888;
+    color: var(--topo);
     font-size: 0.95rem;
     margin-bottom: 3rem;
 }
@@ -314,7 +309,7 @@ section {
     padding: 8px 20px;
     background: transparent;
     border: 2px solid var(--gris-medio);
-    color: #bbb;
+    color: var(--topo-claro);
     border-radius: 100px;
     cursor: pointer;
     font-size: 0.85rem;
@@ -324,9 +319,9 @@ section {
 }
 
 .filter-btn.active, .filter-btn:hover {
-    border-color: var(--amarillo);
-    color: var(--negro);
-    background: var(--amarillo);
+    border-color: var(--terracota);
+    color: var(--crema);
+    background: var(--terracota);
 }
 
 .grid-categorias {
@@ -346,7 +341,7 @@ section {
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 112, 96, 0.08);
 }
 
 .card:hover {
@@ -376,7 +371,6 @@ section {
     transform: scale(1.08);
 }
 
-/* Emoji placeholder for cards without real images */
 .card-emoji-bg {
     display: flex;
     align-items: center;
@@ -387,7 +381,7 @@ section {
 .card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+    background: linear-gradient(to top, rgba(26, 18, 16, 0.8) 0%, transparent 60%);
     opacity: 0;
     transition: opacity 0.3s;
     display: flex;
@@ -398,8 +392,8 @@ section {
 .card-overlay-btn {
     width: 100%;
     padding: 10px;
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
     font-weight: 700;
     font-size: 0.9rem;
     border: none;
@@ -411,8 +405,8 @@ section {
     position: absolute;
     top: 12px;
     right: 12px;
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 1px;
@@ -430,11 +424,12 @@ section {
     font-size: 1.05rem;
     font-weight: 700;
     margin-bottom: 4px;
+    color: var(--crema);
 }
 
 .card-body p {
     font-size: 0.85rem;
-    color: #999;
+    color: var(--topo);
     line-height: 1.5;
 }
 
@@ -443,18 +438,18 @@ section {
     justify-content: space-between;
     align-items: center;
     padding: 0.75rem 1.2rem 1.2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(201, 112, 96, 0.1);
 }
 
 .card-price {
     font-weight: 700;
-    color: var(--amarillo);
+    color: var(--dorado);
     font-size: 1rem;
 }
 
 .card-desde {
     font-size: 0.72rem;
-    color: #666;
+    color: var(--topo);
 }
 
 /* ─── CÓMO FUNCIONA ─── */
@@ -475,7 +470,7 @@ section {
     padding: 2rem 1.5rem;
     background: var(--gris-oscuro);
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 112, 96, 0.1);
     position: relative;
     transition: transform 0.3s;
 }
@@ -487,7 +482,7 @@ section {
 .step-num {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 3.5rem;
-    color: rgba(255, 222, 89, 0.15);
+    color: rgba(201, 112, 96, 0.15);
     line-height: 1;
     margin-bottom: 0.5rem;
 }
@@ -501,11 +496,12 @@ section {
     font-size: 1rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
+    color: var(--crema);
 }
 
 .step p {
     font-size: 0.85rem;
-    color: #888;
+    color: var(--topo);
     line-height: 1.6;
 }
 
@@ -527,12 +523,12 @@ section {
     border-radius: 20px;
     padding: 2.5rem 2rem;
     text-align: center;
-    border: 2px solid rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(201, 112, 96, 0.12);
     transition: border-color 0.3s, transform 0.3s;
 }
 
 .venta-card.destacado {
-    border-color: var(--amarillo);
+    border-color: var(--terracota);
 }
 
 .venta-card:hover {
@@ -549,6 +545,7 @@ section {
     font-size: 1.8rem;
     letter-spacing: 2px;
     margin-bottom: 1rem;
+    color: var(--crema);
 }
 
 .venta-card ul {
@@ -558,9 +555,9 @@ section {
 
 .venta-card ul li {
     font-size: 0.9rem;
-    color: #aaa;
+    color: var(--topo-claro);
     padding: 6px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(201, 112, 96, 0.08);
 }
 
 .venta-card ul li:last-child {
@@ -569,8 +566,8 @@ section {
 
 .badge-destacado {
     display: inline-block;
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -597,7 +594,7 @@ section {
     background: var(--gris-oscuro);
     padding: 1.75rem;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(201, 112, 96, 0.1);
     transition: transform 0.3s;
 }
 
@@ -606,14 +603,14 @@ section {
 }
 
 .stars {
-    color: var(--amarillo);
+    color: var(--dorado);
     font-size: 1rem;
     margin-bottom: 0.75rem;
 }
 
 .testimonio p {
     font-size: 0.9rem;
-    color: #bbb;
+    color: var(--topo-claro);
     line-height: 1.7;
     margin-bottom: 1rem;
     font-style: italic;
@@ -629,23 +626,24 @@ section {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--amarillo);
+    background: var(--terracota);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    color: var(--negro);
+    color: var(--crema);
     font-size: 0.9rem;
 }
 
 .testi-nombre {
     font-weight: 600;
     font-size: 0.9rem;
+    color: var(--crema);
 }
 
 .testi-ciudad {
     font-size: 0.78rem;
-    color: #666;
+    color: var(--topo);
 }
 
 /* ─── CONTACTO ─── */
@@ -660,7 +658,7 @@ section {
 }
 
 .contacto-inner p {
-    color: #999;
+    color: var(--topo);
     font-size: 0.95rem;
     margin-bottom: 2rem;
     line-height: 1.7;
@@ -714,22 +712,22 @@ section {
 /* ─── FOOTER ─── */
 footer {
     background: var(--negro);
-    border-top: 2px solid rgba(255, 222, 89, 0.2);
+    border-top: 2px solid rgba(201, 112, 96, 0.2);
     padding: 2rem;
     text-align: center;
-    color: #555;
+    color: var(--topo);
     font-size: 0.85rem;
 }
 
 footer span {
-    color: var(--amarillo);
+    color: var(--terracota);
 }
 
 /* ─── MODAL ─── */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.88);
+    background: rgba(26, 18, 16, 0.92);
     z-index: 999;
     display: flex;
     align-items: center;
@@ -751,7 +749,7 @@ footer span {
     padding: 0;
     max-width: 500px;
     width: 100%;
-    border: 2px solid var(--amarillo);
+    border: 2px solid var(--terracota);
     transform: translateY(30px);
     transition: transform 0.3s;
     position: relative;
@@ -766,9 +764,9 @@ footer span {
     position: absolute;
     top: 0.9rem;
     right: 1.1rem;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(26, 18, 16, 0.6);
     border: none;
-    color: #fff;
+    color: var(--crema);
     font-size: 1.2rem;
     cursor: pointer;
     line-height: 1;
@@ -783,8 +781,8 @@ footer span {
 }
 
 .modal-close:hover {
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
 }
 
 /* ─── GALERÍA EN MODAL ─── */
@@ -800,14 +798,14 @@ footer span {
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
-    background: #222;
+    background: #2a1a12;
     aspect-ratio: 1;
     border: 2px solid transparent;
     transition: border-color 0.2s, transform 0.2s;
 }
 
 .gallery-thumb:hover {
-    border-color: var(--amarillo);
+    border-color: var(--terracota);
     transform: scale(1.03);
 }
 
@@ -836,8 +834,8 @@ footer span {
     position: absolute;
     top: 6px;
     left: 8px;
-    background: rgba(0, 0, 0, 0.7);
-    color: var(--amarillo);
+    background: rgba(26, 18, 16, 0.75);
+    color: var(--dorado);
     font-size: 0.7rem;
     font-weight: 700;
     padding: 2px 8px;
@@ -851,8 +849,8 @@ footer span {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-    color: #fff;
+    background: linear-gradient(to top, rgba(26, 18, 16, 0.85), transparent);
+    color: var(--crema);
     font-size: 0.68rem;
     font-weight: 600;
     padding: 16px 6px 6px;
@@ -863,7 +861,7 @@ footer span {
 .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.96);
+    background: rgba(26, 18, 16, 0.97);
     z-index: 1200;
     display: flex;
     flex-direction: column;
@@ -902,9 +900,9 @@ footer span {
     position: fixed;
     top: 1.2rem;
     right: 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(201, 112, 96, 0.15);
     border: none;
-    color: white;
+    color: var(--crema);
     font-size: 1.4rem;
     width: 42px;
     height: 42px;
@@ -918,17 +916,17 @@ footer span {
 }
 
 .lightbox-close:hover {
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
 }
 
 .lightbox-nav {
     position: fixed;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(201, 112, 96, 0.15);
     border: none;
-    color: white;
+    color: var(--crema);
     font-size: 1.8rem;
     width: 48px;
     height: 48px;
@@ -942,17 +940,12 @@ footer span {
 }
 
 .lightbox-nav:hover {
-    background: var(--amarillo);
-    color: var(--negro);
+    background: var(--terracota);
+    color: var(--crema);
 }
 
-.lightbox-nav.prev {
-    left: 1rem;
-}
-
-.lightbox-nav.next {
-    right: 1rem;
-}
+.lightbox-nav.prev { left: 1rem; }
+.lightbox-nav.next { right: 1rem; }
 
 .lightbox-info {
     margin-top: 1rem;
@@ -960,14 +953,14 @@ footer span {
 }
 
 .lightbox-label {
-    color: var(--amarillo);
+    color: var(--dorado);
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 1px;
 }
 
 .lightbox-counter {
-    color: #666;
+    color: var(--topo);
     font-size: 0.8rem;
     margin-top: 2px;
 }
@@ -983,13 +976,13 @@ footer span {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(245, 232, 224, 0.2);
     cursor: pointer;
     transition: background 0.2s, transform 0.2s;
 }
 
 .lb-dot.active {
-    background: var(--amarillo);
+    background: var(--terracota);
     transform: scale(1.3);
 }
 
@@ -1002,10 +995,11 @@ footer span {
     font-size: 2rem;
     letter-spacing: 2px;
     margin-bottom: 0.4rem;
+    color: var(--crema);
 }
 
 .modal-body p {
-    color: #999;
+    color: var(--topo);
     font-size: 0.9rem;
     margin-bottom: 1.4rem;
     line-height: 1.6;
@@ -1017,18 +1011,16 @@ footer span {
     gap: 0.75rem;
 }
 
-/* ─── SCROLL NAV ─── */
+/* ─── SCROLL TOP ─── */
 .scroll-top {
     position: fixed;
     bottom: 90px;
-    /* Antes estaba en 2rem (aprox 32px), la subimos */
     right: 25px;
     z-index: 999;
     width: 48px;
     height: 48px;
-    background: var(--amarillo);
-    color: var(--negro);
-
+    background: var(--terracota);
+    color: var(--crema);
     border-radius: 50%;
     font-size: 1.3rem;
     cursor: pointer;
@@ -1037,62 +1029,41 @@ footer span {
     justify-content: center;
     opacity: 0;
     transition: opacity 0.3s, transform 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-
+    border: 1px solid rgba(245, 232, 224, 0.15);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-
 }
 
-.scroll-top.visible {
-    opacity: 1;
-}
+.scroll-top.visible { opacity: 1; }
 
-.scroll-top:hover {
-    transform: translateY(-4px);
-}
+.scroll-top:hover { transform: translateY(-4px); }
 
 @media (max-width: 640px) {
-    nav {
-        display: none;
-    }
-
-    .hero h1 {
-        font-size: 4rem;
-    }
-
-    .hero-stats {
-        gap: 1.5rem;
-    }
+    nav { display: none; }
+    .hero h1 { font-size: 4rem; }
+    .hero-stats { gap: 1.5rem; }
 }
 
-/* --- CONTENEDOR FLOTANTE --- */
+/* ─── PROMO FLOTANTE ─── */
 .promo-floating-container {
     position: fixed;
     bottom: 25px;
     right: 25px;
     z-index: 10000;
-    /* Siempre encima de todo */
     font-family: 'DM Sans', sans-serif;
 }
 
-/* --- EL BOTÓN "PROMOS HOY" --- */
 .promo-badge {
-    background: #ffde59;
-    /* Amarillo marca */
-    color: #111111;
-    /* Texto negro puro para contraste */
+    background: var(--terracota);
+    color: var(--crema);
     padding: 14px 24px;
-    /* Un poco más grande y cómodo */
     border-radius: 50px;
     cursor: pointer;
     font-weight: 800;
-    /* Letra bien gruesa */
     font-size: 1rem;
     display: flex;
     align-items: center;
     gap: 10px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    /* Sombra más profunda */
     border: none;
     text-transform: uppercase;
     transition: transform 0.2s, background 0.2s;
@@ -1100,43 +1071,26 @@ footer span {
 
 .promo-badge:hover {
     transform: scale(1.05);
-    /* Efecto pop al pasar el mouse */
-    background: #ffe97a;
-    /* Amarillo más claro al hover */
+    background: var(--terracota-hover);
 }
 
-/* --- EL RECUADRO DE PROMOS (Efecto Vidrio) --- */
 .promo-content {
     display: none;
-    /* Empieza oculto */
     position: absolute;
     bottom: 75px;
-    /* Separación del botón */
     right: 0;
     width: 320px;
-    /* Un poco más ancho para legibilidad */
-
-    /* EFECTO GLASSMORPHISM */
-    background: rgba(255, 255, 255, 0.1);
-    /* Fondo blanco muy transparente */
+    background: rgba(37, 24, 16, 0.92);
     backdrop-filter: blur(15px) saturate(180%);
-    /* El desenfoque clave */
     -webkit-backdrop-filter: blur(15px) saturate(180%);
-
     border-radius: 22px;
     padding: 25px;
-
-    /* Sombras y borde sutil */
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    /* Borde blanco casi invisible */
-
-    color: #ffffff;
-    /* Texto blanco para este fondo */
+    border: 1px solid rgba(201, 112, 96, 0.25);
+    color: var(--crema);
     overflow: hidden;
 }
 
-/* Decoración: un sutil resplandor amarillo en la esquina */
 .promo-content::before {
     content: '';
     position: absolute;
@@ -1144,18 +1098,16 @@ footer span {
     left: -50px;
     width: 100px;
     height: 100px;
-    background: rgba(255, 222, 89, 0.3);
+    background: rgba(201, 112, 96, 0.25);
     filter: blur(40px);
     border-radius: 50%;
     pointer-events: none;
 }
 
-/* --- ESTILOS INTERNOS DEL RECUADRO --- */
 .promo-header {
     font-family: 'Bebas Neue';
     font-size: 1.8rem;
-    color: #ffde59;
-    /* Título en amarillo */
+    color: var(--dorado);
     margin-bottom: 20px;
     text-align: center;
     letter-spacing: 1px;
@@ -1164,13 +1116,11 @@ footer span {
 .promo-section {
     margin-bottom: 18px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    /* Separador sutil */
+    border-bottom: 1px solid rgba(201, 112, 96, 0.15);
 }
 
 .promo-section.local {
-    background: rgba(255, 222, 89, 0.15);
-    /* Fondo sutil */
+    background: rgba(201, 112, 96, 0.12);
     padding: 12px;
     border-radius: 10px;
     margin-top: 10px;
@@ -1179,7 +1129,7 @@ footer span {
 .promo-title {
     font-weight: 700;
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--topo-claro);
     margin-bottom: 8px;
     display: flex;
     align-items: center;
@@ -1194,22 +1144,18 @@ footer span {
     align-items: center;
 }
 
-/* ESTO ES LO QUE PEDISTE: Letras en negro */
 .promo-row span {
-    color: #ffffff;
-    /* Blanco puro para que resalte sobre el fondo oscuro */
+    color: var(--crema);
     font-weight: 500;
     font-size: 0.95rem;
 }
 
 .promo-row strong {
-    color: #ffde59;
-    /* Tu amarillo de marca */
+    color: var(--dorado);
     font-weight: 800;
     font-size: 1.1rem;
 }
 
-/* Botón de acción dentro de la promo */
 .btn-promo-wa {
     display: flex;
     justify-content: center;
@@ -1226,21 +1172,11 @@ footer span {
     transition: background 0.2s;
 }
 
-.btn-promo-wa:hover {
-    background: #1ebe57;
-}
+.btn-promo-wa:hover { background: #1ebe57; }
 
-/* Animación de entrada */
 @keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 #promoContent[style*="display: block"] {
